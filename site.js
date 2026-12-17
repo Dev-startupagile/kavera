@@ -26,18 +26,18 @@ window.KV = (function () {
   const FACIAL_EN = [['Deep cleansing', '$500'], ['Acne control', '$600'], ['Detox', '$600'], ['Premium deep cleansing', '$650'], ['Hydrating', '$650']];
   // ================================================================
 
-  // ===== PRODUCTOS (MXN) — 25% below Siempre21 store prices, Dec 2026 =====
+  // ===== PRODUCTOS (MXN) — set by owner, Dec 2026 =====
   const PRODUCTS = [
-    { id: 'retatrutide', name: 'Retatrutide', dose: '20 mg', price: '$2,250', img: '/media/productos/kavera-retatrutide-20mg.jpg',
+    { id: 'retatrutide', name: 'Retatrutide', dose: '20 mg', price: '$2,000', img: '/media/productos/kavera-retatrutide-20mg.jpg',
       es: 'Péptido agonista triple (receptores de GLP-1, GIP y glucagón) estudiado en regulación metabólica y control de peso.',
       en: 'Triple agonist peptide (GLP-1, GIP and glucagon receptors) studied in metabolic regulation and weight control.' },
-    { id: 'ghk-cu', name: 'GHK-Cu', dose: '100 mg', price: '$1,125', img: '/media/productos/kavera-ghk-cu-100mg.jpg',
+    { id: 'ghk-cu', name: 'GHK-Cu', dose: '100 mg', price: '$1,000', img: '/media/productos/kavera-ghk-cu-100mg.jpg',
       es: 'Complejo de cobre y péptido presente en el plasma humano, estudiado en remodelación de la piel y producción de colágeno.',
       en: 'Copper-peptide complex found in human plasma, studied in skin remodeling and collagen production.' },
-    { id: 'nad', name: 'NAD+', dose: '500 mg', price: '$675', img: '/media/productos/kavera-nad-500mg.jpg',
+    { id: 'nad', name: 'NAD+', dose: '500 mg', price: '$600', img: '/media/productos/kavera-nad-500mg.jpg',
       es: 'Coenzima esencial presente en todas las células, clave para convertir los nutrientes en energía celular.',
       en: 'Essential coenzyme present in every cell, key to turning nutrients into cellular energy.' },
-    { id: 'bpc-tb', name: 'BPC-157 + TB-500', dose: '10 mg + 10 mg', price: '$2,700', img: '/media/productos/kavera-bpc157-tb500-10mg.jpg',
+    { id: 'bpc-tb', name: 'BPC-157 + TB-500', dose: '10 mg + 10 mg', price: '$2,200', img: '/media/productos/kavera-bpc157-tb500-10mg.jpg',
       es: 'Mezcla de dos péptidos estudiados en la reparación de tejidos blandos, articulaciones y tendones. 10 mg de cada uno.',
       en: 'Blend of two peptides studied in the repair of soft tissue, joints and tendons. 10 mg of each.' }
   ];
