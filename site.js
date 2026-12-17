@@ -11,7 +11,9 @@ window.KV = (function () {
     featuredVideo: '/media/navidad-keratina.mp4', featuredPoster: '/media/navidad-keratina.jpg',
     instagramPosts: ['p/DeksOWnx7z4', 'reel/DZT5zoLN5dT', 'reel/DZJqM9QN-wq', 'reel/DYtJ3s2NNWG', 'reel/DYku_VERDLT', 'p/DW4tGhbEUZG', 'p/DWhXIHFEUg5', 'reel/DWR4cnuAZBQ', 'p/DJzjFj4RK9H', 'reel/DHMh3JkxnOS', 'p/DB7S4hExlXm'],
     hours: ['10:00', '11:30', '13:00', '15:00', '16:30', '18:00'],
-    discount: '[X]'
+    discount: '[X]',
+    // WhatsApp that receives product inquiries ("Me interesa"). Empty = uses the main number above.
+    productsWhatsapp: ''
   };
   // ======================
 
@@ -24,9 +26,26 @@ window.KV = (function () {
   const FACIAL_EN = [['Deep cleansing', '$500'], ['Acne control', '$600'], ['Detox', '$600'], ['Premium deep cleansing', '$650'], ['Hydrating', '$650']];
   // ================================================================
 
+  // ===== PRODUCTOS (MXN) — 25% below Siempre21 store prices, Dec 2026 =====
+  const PRODUCTS = [
+    { id: 'retatrutide', name: 'Retatrutide', dose: '20 mg', price: '$2,250', img: '/media/productos/kavera-retatrutide-20mg.jpg',
+      es: 'Péptido agonista triple (receptores de GLP-1, GIP y glucagón) estudiado en regulación metabólica y control de peso.',
+      en: 'Triple agonist peptide (GLP-1, GIP and glucagon receptors) studied in metabolic regulation and weight control.' },
+    { id: 'ghk-cu', name: 'GHK-Cu', dose: '100 mg', price: '$1,125', img: '/media/productos/kavera-ghk-cu-100mg.jpg',
+      es: 'Complejo de cobre y péptido presente en el plasma humano, estudiado en remodelación de la piel y producción de colágeno.',
+      en: 'Copper-peptide complex found in human plasma, studied in skin remodeling and collagen production.' },
+    { id: 'nad', name: 'NAD+', dose: '500 mg', price: '$675', img: '/media/productos/kavera-nad-500mg.jpg',
+      es: 'Coenzima esencial presente en todas las células, clave para convertir los nutrientes en energía celular.',
+      en: 'Essential coenzyme present in every cell, key to turning nutrients into cellular energy.' },
+    { id: 'bpc-tb', name: 'BPC-157 + TB-500', dose: '10 mg + 10 mg', price: '$2,700', img: '/media/productos/kavera-bpc157-tb500-10mg.jpg',
+      es: 'Mezcla de dos péptidos estudiados en la reparación de tejidos blandos, articulaciones y tendones. 10 mg de cada uno.',
+      en: 'Blend of two peptides studied in the repair of soft tissue, joints and tendons. 10 mg of each.' }
+  ];
+  // ================================================================
+
   const T = {
     es: {
-      navScenes: 'Tratamientos', navServices: 'Precios', navFaq: 'Preguntas', navConsent: 'Consentimiento', navBook: 'Reservar',
+      navProducts: 'Productos', navScenes: 'Tratamientos', navServices: 'Precios', navFaq: 'Preguntas', navConsent: 'Consentimiento', navBook: 'Reservar',
       eyebrow: 'Estética · Quintana Roo',
       h1a: 'Tu belleza,', h1b: 'en su versión más pura.',
       heroSub: 'Pestañas, faciales, keratina y cejas con un toque delicado y profesional. Un espacio pensado para que te sientas consentida desde que llegas.',
@@ -57,7 +76,8 @@ window.KV = (function () {
       fService: 'Servicio', fPick: 'Elige un servicio', fDate: 'Día u horario preferido', fDatePh: 'Ej. sábado por la mañana',
       formBtn: 'Enviar por WhatsApp',
       footerLoc: 'Quintana Roo, México',
-      waHello: 'Hola Kavéra, me gustaría agendar una cita.', waName: 'Nombre', waSvc: 'Servicio', waWhen: 'Horario preferido',
+      waHello: 'Hola Kavéra, me gustaría agendar una cita.',
+      prodEyebrow: 'Nuevo · Péptidos', prodTitle: 'Péptidos de investigación.', prodSub: 'Viales liofilizados con la calidad que nos caracteriza. Escríbenos por WhatsApp para disponibilidad y envío.', prodCta: 'Me interesa', prodWa: 'Hola Kavéra, me interesa:', prodRuo: 'Solo para investigación. No apto para consumo humano.', prodUnit: 'MXN', waName: 'Nombre', waSvc: 'Servicio', waWhen: 'Horario preferido',
       services: [
         { id: 'lashes', num: 'i', name: 'Pestañas', sub: 'Extensiones, efectos y lifting', desc: 'Extensiones y lifting para una mirada intensa y natural. Muchos estilos y efectos a tu medida.', prices: LASH_ES },
         { id: 'facials', num: 'ii', name: 'Faciales', sub: 'Limpieza, detox e hidratación', desc: 'Limpieza profunda, control de acné, detox e hidratación. Tu piel, descansada y radiante.', prices: FACIAL_ES },
@@ -83,7 +103,7 @@ window.KV = (function () {
       locale: 'es-MX'
     },
     en: {
-      navScenes: 'Treatments', navServices: 'Prices', navFaq: 'FAQ', navConsent: 'Consent form', navBook: 'Book',
+      navProducts: 'Products', navScenes: 'Treatments', navServices: 'Prices', navFaq: 'FAQ', navConsent: 'Consent form', navBook: 'Book',
       eyebrow: 'Aesthetics · Quintana Roo',
       h1a: 'Your beauty,', h1b: 'in its purest form.',
       heroSub: 'Lashes, facials, keratin and brows with a delicate, professional touch. A space designed to pamper you from the moment you arrive.',
@@ -114,7 +134,8 @@ window.KV = (function () {
       fService: 'Service', fPick: 'Choose a service', fDate: 'Preferred day or time', fDatePh: 'e.g. Saturday morning',
       formBtn: 'Send on WhatsApp',
       footerLoc: 'Quintana Roo, Mexico',
-      waHello: 'Hi Kavéra, I would like to book an appointment.', waName: 'Name', waSvc: 'Service', waWhen: 'Preferred time',
+      waHello: 'Hi Kavéra, I would like to book an appointment.',
+      prodEyebrow: 'New · Peptides', prodTitle: 'Research peptides.', prodSub: 'Lyophilized vials with the quality we are known for. Message us on WhatsApp for availability and shipping.', prodCta: 'I am interested', prodWa: 'Hi Kavéra, I am interested in:', prodRuo: 'For research use only. Not for human consumption.', prodUnit: 'MXN', waName: 'Name', waSvc: 'Service', waWhen: 'Preferred time',
       services: [
         { id: 'lashes', num: 'i', name: 'Lashes', sub: 'Extensions, effects and lifts', desc: 'Extensions and lash lifts for an intense yet natural look. Many styles and effects, made for you.', prices: LASH_EN },
         { id: 'facials', num: 'ii', name: 'Facials', sub: 'Cleanse, detox and hydrate', desc: 'Deep cleansing, acne control, detox and hydration. Your skin, rested and radiant.', prices: FACIAL_EN },
@@ -154,6 +175,7 @@ window.KV = (function () {
   function setLang(l) { try { localStorage.setItem('kv-lang', l); } catch (e) {} }
   const num = () => String(CONFIG.whatsapp).replace(/[^0-9]/g, '');
   const wa = (text) => 'https://wa.me/' + num() + '?text=' + encodeURIComponent(text);
+  const waProducts = (text) => 'https://wa.me/' + (String(CONFIG.productsWhatsapp || CONFIG.whatsapp).replace(/[^0-9]/g, '')) + '?text=' + encodeURIComponent(text);
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   function applyText(t) {
@@ -196,5 +218,5 @@ window.KV = (function () {
   }
   if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('DOMContentLoaded', initSubscribe);
 
-  return { CONFIG, T, getLang, setLang, wa, esc, applyText, langButtons, reveal, initSubscribe };
+  return { CONFIG, PRODUCTS, T, getLang, setLang, wa, waProducts, esc, applyText, langButtons, reveal, initSubscribe };
 })();
